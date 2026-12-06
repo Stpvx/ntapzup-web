@@ -40,9 +40,8 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# gambar situs — tidak ikut di-commit; otomatis diunduh dari Google Drive
-# saat "postinstall"/"build" (lihat scripts/fetch-images.mjs)
-/public/images/
+# gambar situs ikut di-commit agar build tidak bergantung pada Google Drive
+# (scripts/fetch-images.mjs tetap jadi fallback jika folder ini kosong)
 
 # lock file sengaja tidak di-commit (versi dependensi dipatok exact di package.json)
 package-lock.json

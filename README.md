@@ -49,18 +49,18 @@ npm run dev
 
 Buka http://localhost:3000
 
-> **Catatan gambar:** file gambar TIDAK disimpan di repo ini (binary besar).
-> `scripts/fetch-images.mjs` mengunduh 2 arsip zip dari folder Google Drive
-> publik `ntapzup/web-assets` lalu mengekstraknya ke `public/images/` —
-> berjalan otomatis saat `postinstall` dan sebelum `next build`,
-> jadi deploy di Vercel tidak perlu setting apa pun.
+> **Catatan gambar:** file gambar disimpan di repo ini (`public/images/`, ±7 MB).
+> `scripts/fetch-images.mjs` tetap tersedia sebagai fallback: hanya mengunduh
+> 2 arsip zip dari folder Google Drive publik `ntapzup/web-assets` jika gambar
+> belum ada, lalu mengekstraknya ke `public/images/`.
+> Deploy di Vercel tidak perlu setting apa pun.
 
 ## Deploy ke Vercel
 
 1. Import repo ini ke Vercel (vercel.com/new → pilih repo ini).
 2. Framework preset: **Next.js** (otomatis terdeteksi).
 3. Klik Deploy — tidak perlu environment variable apa pun; gambar
-   diunduh otomatis dari Drive saat build.
+   sudah tersedia di repo, jadi build tidak bergantung pada Drive.
 
 ## Struktur
 
@@ -69,8 +69,8 @@ src/
   app/          # halaman (home, shop, product/[slug], cart, checkout, order/[id], size-chart, care, about)
   components/   # Header (ticker+drawer cart), Footer, Gallery, AddToCart, ProductCard, Reveal (animasi scroll)
   lib/          # products.ts (data 10 edisi), cart.tsx (state keranjang + pesanan)
-scripts/         # fetch-images.mjs (unduh gambar dari Drive saat install/build)
-public/images/   # hasil ekstraksi otomatis — TIDAK di-commit (gitignore)
+scripts/         # fetch-images.mjs (fallback unduh gambar jika belum ada)
+public/images/   # gambar situs — di-commit di repo
 ```
 
 ---
